@@ -2,173 +2,185 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.layout.BorderPane?>
+<?import org.vocab.controller.DevelopersBox?>
 
-<VBox
-    spacing="20"
-    fx:controller="org.vocab.controller.LoadController"
+<?import javafx.scene.shape.Box?>
+<BorderPane
+    xmlns:fx="http://javafx.com/fxml"
     onKeyPressed="#handleKeyPress"
-    alignment="CENTER"
-    fillWidth="false"
-    xmlns:fx="http://javafx.com/fxml">
+    fx:controller="org.vocab.controller.LoadController">
 
-    <Label
-        fx:id="titleLabel"
-        styleClass="largeTitle"
-        text="Vocabulary Helper"/>
-
-    <!--Checkbox to enable/disable the dark theme-->
-    <HBox
-        alignment="TOP_RIGHT"
-        spacing="10">
-
-        <CheckBox
-            styleClass="checkbox"
-            text="Dark Theme"
-            fx:id="darkThemeCheckbox"
-            onAction="#toggleDarkTheme" />
-
-        <HBox>
-            <CheckBox
-                styleClass="checkbox"
-                text="Reverse"
-                fx:id="reverseOrderCheckbox"
-                onAction="#reverseOrder" />
-
-            <Button
-                styleClass="hintButton"
-                text="?"
-                onAction="#showReverseOrderHint" />
-        </HBox>
-    </HBox>
-
-    <HBox
-        spacing="20"
-        alignment="CENTER">
-
-        <Label
-            text="Answers count: " />
-
-        <Slider
-            min="2"
-            max="10"
-            fx:id="answersCountSlider"/>
-
-        <Label
-            text="NULL"
-            fx:id="answersCountLabel" />
-
-        <Button
-            styleClass="hintButton"
-            text="?"
-            onAction="#showAnswersCountSliderHint" />
-    </HBox>
-
-    <HBox
-        alignment="CENTER"
-        spacing="20">
-
+    <center>
         <VBox
-            styleClass="subdiv"
-            spacing="10">
+            spacing="20"
+            alignment="CENTER"
+            fillWidth="false">
 
-            <TextField
-                styleClass="input"
-                promptText="Enter [word=word_translation]"
-                fx:id="wordPairInput"/>
+            <Label
+                fx:id="titleLabel"
+                styleClass="largeTitle"
+                text="Vocabulary Helper"/>
+
+            <!--Checkbox to enable/disable the dark theme-->
+            <HBox
+                alignment="TOP_RIGHT"
+                spacing="10">
+
+                <CheckBox
+                    styleClass="checkbox"
+                    text="Dark Theme"
+                    fx:id="darkThemeCheckbox"
+                    onAction="#toggleDarkTheme" />
+
+                <HBox>
+                    <CheckBox
+                        styleClass="checkbox"
+                        text="Reverse"
+                        fx:id="reverseOrderCheckbox"
+                        onAction="#reverseOrder" />
+
+                    <Button
+                        styleClass="hintButton"
+                        text="?"
+                        onAction="#showReverseOrderHint" />
+                </HBox>
+            </HBox>
 
             <HBox
-                spacing="5"
-                alignment="TOP_LEFT">
+                spacing="20"
+                alignment="CENTER">
 
-                <Button
-                    styleClass="button"
-                    text="Add word"
-                    onAction="#addWord"/>
+                <Label
+                    text="Answers count: " />
+
+                <Slider
+                    min="2"
+                    max="10"
+                    fx:id="answersCountSlider"/>
+
+                <Label
+                    text="NULL"
+                    fx:id="answersCountLabel" />
 
                 <Button
                     styleClass="hintButton"
                     text="?"
-                    onAction="#showManualPairAddingHints" />
+                    onAction="#showAnswersCountSliderHint" />
             </HBox>
-        </VBox>
 
-        <VBox
-            styleClass="subdiv"
-            spacing="10"
-            alignment="CENTER_RIGHT">
+            <HBox
+                alignment="CENTER"
+                spacing="20">
+
+                <VBox
+                    styleClass="subdiv"
+                    spacing="10">
+
+                    <TextField
+                        styleClass="input"
+                        promptText="Enter [word=word_translation]"
+                        fx:id="wordPairInput"/>
+
+                    <HBox
+                        spacing="5"
+                        alignment="TOP_LEFT">
+
+                        <Button
+                            styleClass="button"
+                            text="Add word"
+                            onAction="#addWord"/>
+
+                        <Button
+                            styleClass="hintButton"
+                            text="?"
+                            onAction="#showManualPairAddingHints" />
+                    </HBox>
+                </VBox>
+
+                <VBox
+                    styleClass="subdiv"
+                    spacing="10"
+                    alignment="CENTER_RIGHT">
+
+                    <HBox
+                        spacing="10">
+
+                       <TextField
+                           styleClass="input"
+                           promptText="File path"
+                           fx:id="filePathInput"/>
+
+                       <Button
+                           styleClass="button"
+                           text="Browse..."
+                           onAction="#browseFile"/>
+                    </HBox>
+
+                    <HBox
+                        spacing="5"
+                        alignment="TOP_RIGHT">
+
+                        <Button
+                            styleClass="hintButton"
+                            text="?"
+                            onAction="#showFileLoadingHints" />
+
+                        <!--Loads word pairs from file to the current vocabulary-->
+                        <Button
+                            styleClass="button"
+                            text="Load from file"
+                            onAction="#loadFromFile"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <VBox
+                spacing="10">
+
+                <Label
+                    styleClass="title"
+                    text="Saved states:"/>
+
+                <ScrollPane
+                        styleClass="je-loadButtonsPane"
+                        prefWidth="500"
+                        prefHeight="250"
+                        maxHeight="300"
+                        vbarPolicy="AS_NEEDED"
+                        VBox.vgrow="ALWAYS"
+                        fitToHeight="false">
+
+                    <content>
+                        <VBox
+                            minWidth="480"
+                            minHeight="300"
+                            fx:id="loadButtons"
+                            spacing="10"
+                            styleClass="je-container" />
+                    </content>
+                </ScrollPane>
+            </VBox>
 
             <HBox
                 spacing="10">
 
-               <TextField
-                   styleClass="input"
-                   promptText="File path"
-                   fx:id="filePathInput"/>
-
-               <Button
-                   styleClass="button"
-                   text="Browse..."
-                   onAction="#browseFile"/>  
-            </HBox>
-
-            <HBox
-                spacing="5"
-                alignment="TOP_RIGHT">
-
                 <Button
-                    styleClass="hintButton"
-                    text="?"
-                    onAction="#showFileLoadingHints" />
+                    fx:id="startQuizButton"
+                    styleClass="button"
+                    text="Start Quiz"
+                    onAction="#startQuiz"/>
 
-                <!--Loads word pairs from file to the current vocabulary-->
                 <Button
                     styleClass="button"
-                    text="Load from file"
-                    onAction="#loadFromFile"/>
+                    text="Quit App"
+                    onAction="#quit"/>
             </HBox>
+
         </VBox>
-    </HBox>
+    </center>
 
-    <VBox
-        spacing="10">
-
-        <Label
-            styleClass="title"
-            text="Saved states:"/>
-
-        <ScrollPane
-                styleClass="je-loadButtonsPane"
-                prefWidth="500"
-                prefHeight="250"
-                maxHeight="300"
-                vbarPolicy="AS_NEEDED"
-                VBox.vgrow="ALWAYS"
-                fitToHeight="false">
-
-            <content>
-                <VBox
-                    minWidth="480"
-                    minHeight="300"
-                    fx:id="loadButtons"
-                    spacing="10"
-                    styleClass="je-container" />
-            </content>
-        </ScrollPane>
-    </VBox>
-
-    <HBox
-        spacing="10">
-
-        <Button
-            fx:id="startQuizButton"
-            styleClass="button"
-            text="Start Quiz"
-            onAction="#startQuiz"/>
-
-        <Button
-            styleClass="button"
-            text="Quit App"
-            onAction="#quit"/>
-    </HBox>
-
-</VBox>
+    <bottom>
+        <VBox fx:id="bottomPart"/>
+    </bottom>
+</BorderPane>

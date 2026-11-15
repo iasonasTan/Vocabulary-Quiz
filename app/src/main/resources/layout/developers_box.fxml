@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<fx:root type="javafx.scene.layout.VBox"
+         spacing="1"
+         alignment="CENTER"
+         xmlns="http://javafx.com/javafx"
+         xmlns:fx="http://javafx.com/fxml">
+
+    <HBox spacing="1" alignment="CENTER">
+        <Label styleClass="subtext" text="Developers: "/>
+        <Hyperlink styleClass="sublink" text="Jason Tan, " fx:id="iasonasTan" onAction="#openContributorLink"/>
+        <Hyperlink styleClass="sublink" text="Aleš Laník, " fx:id="Krumca97" onAction="#openContributorLink"/>
+        <Hyperlink styleClass="sublink" text="Mancy Kaur" fx:id="Mancykaur" onAction="#openContributorLink"/>
+    </HBox>
+    <Label styleClass="subtext" text="Copyright© 2026 Jason Tan"/>
+    <Label styleClass="subtext" text="Licensed under GPL-v3"/>
+</fx:root>

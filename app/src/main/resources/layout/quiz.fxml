@@ -64,16 +64,7 @@
     </center>
 
     <bottom>
-        <VBox spacing="1" alignment="CENTER">
-            <HBox spacing="1" alignment="CENTER">
-                <Label styleClass="subtext" text="Developers: "/>
-                <Hyperlink styleClass="sublink" text="Jason Tan, " fx:id="iasonasTan" onAction="#openContributorLink" />
-                <Hyperlink styleClass="sublink" text="Aleš Laník, " fx:id="Krumca97" onAction="#openContributorLink" />
-                <Hyperlink styleClass="sublink" text="Mancy Kaur" fx:id="Mancykaur" onAction="#openContributorLink" />
-            </HBox>
-            <Label styleClass="subtext" text="Copyright© 2026 Jason Tan"/>
-            <Label styleClass="subtext" text="Licensed under GPL-v3"/>
-        </VBox>
+        <VBox fx:id="bottomPart"/>
     </bottom>
 
 </BorderPane>

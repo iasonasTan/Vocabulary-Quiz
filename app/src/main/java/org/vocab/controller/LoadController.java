@@ -22,6 +22,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Box;
 import javafx.stage.FileChooser;
 import org.vocab.App;
 import org.vocab.util.Utils;
@@ -43,29 +44,16 @@ import static org.vocab.App.SETTING_THEME_PATH;
 @SuppressWarnings("unused")
 public class LoadController extends VBox implements Initializable {
     private final Vocabulary vocabulary = new Vocabulary();
-
-    @FXML
-    public TextField wordPairInput, filePathInput;
-
-    @FXML
-    public Label answersCountLabel;
-
-    @FXML
-    private Button startQuizButton;
-
-    @FXML
-    private CheckBox darkThemeCheckbox, reverseOrderCheckbox;
-
-    @FXML
-    private Label titleLabel;
-
-    @FXML
-    private Slider answersCountSlider;
-
-    @FXML
-    private VBox loadButtons;
-
     private final Context context;
+
+    @FXML public TextField wordPairInput, filePathInput;
+    @FXML public Label answersCountLabel;
+    @FXML public VBox bottomPart;
+    @FXML private Button startQuizButton;
+    @FXML private CheckBox darkThemeCheckbox, reverseOrderCheckbox;
+    @FXML private Label titleLabel;
+    @FXML private Slider answersCountSlider;
+    @FXML private VBox loadButtons;
 
     public LoadController(Context context) {
         this.context = context;
@@ -342,6 +330,9 @@ public class LoadController extends VBox implements Initializable {
                 answersCountLabel.setText(String.valueOf(newValue.intValue())));
         answersCountSlider.setValue(PairAndAnswers.sAnswersCountManager.getAnswersCount());
         reverseOrderCheckbox.setSelected(vocabulary.isReverse());
+
+        DevelopersBox devBox = new DevelopersBox(context);
+        bottomPart.getChildren().add(devBox);
     }
 
     @FXML

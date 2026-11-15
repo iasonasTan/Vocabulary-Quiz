@@ -24,6 +24,7 @@ import org.vocab.vocab.AppStateIO;
 import org.vocab.vocab.PairAndAnswers;
 import org.vocab.vocab.Vocabulary;
 
+import javax.swing.event.TreeModelEvent;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -32,20 +33,16 @@ import java.util.*;
 
 @SuppressWarnings("unused")
 public final class QuizController extends VBox implements Initializable {
-    @FXML
-    public Label questionLabel;
-
-    @FXML
-    public CheckBox reverseCheckbox;
-
-    @FXML
-    public HBox answersLayout;
-
     private String pathToSaveState;
     private PairAndAnswers pair;
     private Vocabulary vocabulary;
     private final Context context;
     private final PairsWindow pairsWindow;
+
+    @FXML public Label questionLabel;
+    @FXML public CheckBox reverseCheckbox;
+    @FXML public HBox answersLayout;
+    @FXML public VBox bottomPart;
 
     public QuizController(Context context) {
         this.context = context;
@@ -144,6 +141,7 @@ public final class QuizController extends VBox implements Initializable {
             button.setOnAction(this::choiceAction);
             answersLayout.getChildren().add(button);
         }
+        bottomPart.getChildren().add(new DevelopersBox(context));
     }
 
     @FXML
@@ -195,17 +193,5 @@ public final class QuizController extends VBox implements Initializable {
                 nextQuestion();
             }
         }
-    }
-
-    @FXML
-    public void openContributorLink(ActionEvent actionEvent) {
-        Hyperlink hyperlink = (Hyperlink)actionEvent.getSource();
-        String username = hyperlink.getId();
-        Message openLink = Message.newBuilder()
-                .setAction("open_link")
-                .putExtra("link", "https://github.com/"+username)
-                .build();
-        context.broadcastMessage(openLink);
-        hyperlink.setVisited(false);
     }
 }
