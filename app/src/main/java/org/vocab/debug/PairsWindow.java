@@ -60,7 +60,7 @@ public class PairsWindow extends Stage {
     }
 
     private static final class ColoredTextArea extends TextArea {
-        private Text text = new Text();
+        private final Text text = new Text();
 
         public ColoredTextArea(String hexColor) {
             setEditable(false);
@@ -94,15 +94,14 @@ public class PairsWindow extends Stage {
                     .toString()
                     .replace("]", "") // Remove List.toString stuff
                     .replace("[", "") // Remove List.toString stuff
-                    .replace(",", "")
-                    .replace(" ", "");
+                    .replace(",", "");
 
             List<String> lines = words.lines().toList();
             mTextArea1.setTextAndResize(
                     stringCreator.apply(lines.subList(0, lines.size()/2))
             );
             mTextArea2.setTextAndResize(
-                    stringCreator.apply(lines.subList(lines.size()/2, lines.size()-1))
+                    stringCreator.apply(lines.subList(lines.size()/2, lines.size()))
             );
         }
     }
