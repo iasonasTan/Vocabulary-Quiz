@@ -46,12 +46,9 @@ public class LoadController extends VBox implements Initializable {
     private final Context context;
 
     @FXML public TextField wordPairInput, filePathInput;
-    @FXML public Label answersCountLabel;
     @FXML public VBox bottomPart;
     @FXML private Button startQuizButton;
-    @FXML private CheckBox darkThemeCheckbox, reverseOrderCheckbox, autosaveCheckbox;
     @FXML private Label titleLabel;
-    @FXML private Slider answersCountSlider;
     @FXML private VBox loadButtons;
 
     public LoadController(Context context) {
@@ -214,7 +211,6 @@ public class LoadController extends VBox implements Initializable {
             if(savedState != null) {
                 message.putExtra("savedState", savedState);
             }
-            PairAndAnswers.sAnswersCountManager.setAnswersCount((int)answersCountSlider.getValue());
             context.broadcastMessage(message);
         } else {
             startQuizButton.setDisable(true);
@@ -230,6 +226,15 @@ public class LoadController extends VBox implements Initializable {
             });
             Utils.showThemed(messageWindow);
         }
+    }
+
+    @FXML
+    public void showSettings() {
+        Message message = Message.newBuilder()
+            .setAction("settings")
+            .putExtra("vocabulary_inst", vocabulary)
+            .build();
+        context.broadcastMessage(message);
     }
 
     // Separated the file-loading part of startQuiz() into its own method,
@@ -266,33 +271,6 @@ public class LoadController extends VBox implements Initializable {
        }
     }
 
-    //Lets the user manually choose between light and dark theme
-    //Gets called when the checkbox changes
-    @FXML
-    public void toggleDarkTheme(){
-        Scene scene = darkThemeCheckbox.getScene();
-        final boolean darkTheme = darkThemeCheckbox.isSelected();
-
-        Bundle bundle = Bundle.builder().put(DARK_THEME, darkTheme).build();
-        Configuration.storeBundle(SETTING_THEME_PATH, bundle);
-
-        loadSavedStates();
-
-        JeLib.console().log("Changing style in LoadController: darkTheme = " + darkTheme);
-
-        scene.getRoot().getStylesheets().clear();
-        if(darkTheme) {
-            String style = Objects.requireNonNull(getClass().getResource("/css/dark_theme_style.css")).toExternalForm();
-            scene.getRoot().getStylesheets().add(style);
-        } else {
-            scene.getRoot().setStyle("");
-        }
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/css/style.css")).toExternalForm());
-
-        scene.getRoot().applyCss();
-        scene.getRoot().layout();
-    }
-
     @FXML
     public void addWord() {
         try {
@@ -325,31 +303,22 @@ public class LoadController extends VBox implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         loadVersion();
         loadSavedStates();
-        answersCountSlider.valueProperty().addListener((_, _, newValue) ->
-                answersCountLabel.setText(String.valueOf(newValue.intValue())));
-        answersCountSlider.setValue(PairAndAnswers.sAnswersCountManager.getAnswersCount());
-        reverseOrderCheckbox.setSelected(vocabulary.isReverse());
-        autosaveCheckbox.setSelected(Configuration.loadBundle(App.SETTING_AUTOSAVE).getBoolean(App.AUTOSAVE, false));
 
         DevelopersBox devBox = new DevelopersBox(context);
         bottomPart.getChildren().add(devBox);
     }
 
     @FXML
-    private void reverseOrder() {
-        vocabulary.setReverse(reverseOrderCheckbox.isSelected());
-    }
-
-    @FXML
-    private void showReverseOrderHint() {
-        MessageWindow messageWindow = new MessageWindow(
-                "Vocabulary Quiz - Hint",
-                context.getRootStage(),
-                "Reverse Order",
-                "Shows loaded pairs in reverse order.\nYou can change this later."
-        );
-        messageWindow.addActionOk();
-        Utils.showThemed(messageWindow);
+    public void handleKeyPress(KeyEvent ke) {
+        // noinspection all : other key events will be added
+        switch(ke.getCode()) {
+            case KeyCode.L:
+                Message message = Message.newBuilder()
+                        .setAction("switch_logs")
+                        .build();
+                context.broadcastMessage(message);
+                break;
+        }
     }
 
     @FXML
@@ -375,37 +344,5 @@ public class LoadController extends VBox implements Initializable {
         messageWindow.setDimension(new Dimension2D(350, 300));
         messageWindow.addActionOk();
         Utils.showThemed(messageWindow);
-    }
-
-    @FXML
-    public void handleKeyPress(KeyEvent ke) {
-        // noinspection all : other key events will be added
-        switch(ke.getCode()) {
-            case KeyCode.L:
-                Message message = Message.newBuilder()
-                        .setAction("switch_logs")
-                        .build();
-                context.broadcastMessage(message);
-                break;
-        }
-    }
-
-    @FXML
-    public void showAnswersCountSliderHint() {
-        MessageWindow messageWindow = new MessageWindow(
-                "Vocabulary Quiz - Hint",
-                context.getRootStage(),
-                "Answers count",
-                "Controls how many 'possibly correct answers'\nwill be show under the question."
-        );
-        messageWindow.addActionOk();
-        Utils.showThemed(messageWindow);
-    }
-
-    @FXML
-    public void toggleAutosave() {
-        boolean autosaveOn = autosaveCheckbox.isSelected();
-        Bundle bundle = Bundle.builder().put(App.AUTOSAVE, autosaveOn).build();
-        Configuration.storeBundle(App.SETTING_AUTOSAVE, bundle);
     }
 }

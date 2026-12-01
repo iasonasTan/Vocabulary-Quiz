@@ -12,6 +12,7 @@ import com.jjfx.utils.MessageWindow;
 import javafx.application.Application;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import org.vocab.vocab.Vocabulary;
 import javafx.scene.control.CheckBox;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
@@ -173,6 +174,19 @@ public class App extends Application implements Context {
                 getHostServices().showDocument(
                         message.getBundle().getString("link")
                 );
+            } else if (message.getAction().equals("settings")) {
+                setScene("settings");
+                Vocabulary vocab = message.getBundle().getObject("vocabulary_inst", Vocabulary.class);
+                if(vocab != null) {
+                    JeLib.console().log("Class App.Receiver received non-null vocabulary instance.");
+                } else {
+                    JeLib.console().error("Class App.Receiver received null vocabulary instance.");
+                }
+                Message message1 = Message.newBuilder()
+                    .setAction("initialize_vocabulary_inst")
+                    .putExtra("vocabulary_inst", vocab)
+                    .build();
+                broadcastMessage(message1);
             }
         }
 

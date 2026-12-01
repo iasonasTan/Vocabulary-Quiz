@@ -1,5 +1,7 @@
 package org.vocab.controller;
 
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import com.je.core.JeLib;
 import com.je.io.configuration.Configuration;
 import com.jjfx.context.Context;
@@ -92,6 +94,8 @@ public final class QuizController extends VBox implements Initializable {
         if(Configuration.loadBundle(App.SETTING_AUTOSAVE).getBoolean(App.AUTOSAVE, false) == true) {
             JeLib.console().log("Auto-saving state because auto-save is on");
             save();
+        } else {
+            // TODO: 0ce0b221-1998-471f-af4d-0e75a72ed569: Show warning for save when AUTOSAVE is OFF
         }
 
         // Broadcast a message saying "Show the main screen"
