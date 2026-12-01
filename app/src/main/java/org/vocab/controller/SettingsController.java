@@ -38,8 +38,6 @@ public class SettingsController extends VBox implements Initializable {
         context.registerReceiver(new VocabularyInitializer());
     }
 
-    // TODO: 38d1f52d-d906-4969-8f95-b445f3b56897 This class exists in two places.
-    // Make it a seperate, static class in it's own package-private file.
     private final class VocabularyInitializer implements MessageReceiver {
         @Override
         public void onReceive(Message message) {
