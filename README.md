@@ -15,6 +15,7 @@ To run the app:
 **Home screen**:
 
 When the app is launched, you'll see this screen:
+
 <img src="readme-res/app-load.png" height="500">
 
 Then you should add at least three pairs.
@@ -36,17 +37,17 @@ See examples [here](./dev/test1.txt) or [here](./dev/test2.txt).
 
 Again, the equal sign must be between two spaces.
 
-In the home screen you can also choose 'Dark Theme' if you want or check 'Reverse' if you want the app to ask you in reverse.
-
 **Quiz screen**:
 
 After you click "Start Quiz", you'll see this screen:<br>
 (If you don't see this screen, check for any error window).
 
 No Reverse:
+
 <img src="readme-res/app-quiz.png" height="500">
 
 Reverse:
+
 <img src="readme-res/app-quiz-reverse.png" height="500">
 
 In the quit screen, you can click buttons to answer or pres the button 1,2,3 on your keyboard or numpad.
@@ -54,6 +55,20 @@ You can enable/disable reverse while the quiz is running using the checkbox.
 And, the best feature is that you can save the current quiz state and load it later (you'll see a list in the home screen).
 Saving the quiz state is basically the best way to learn because it stores all the data
 and the algorithms that count what you learned and what you didn't.
+
+**Settings screen**
+
+All settings have been moved here since version 7.
+
+In Settings screen you can personalize the application.
+
+Available settings:
+* Reverse pairs
+* Dark Theme
+* Choices count
+* Auto-Save
+
+<img src="readme-res/app-settings.png" height="500">
 
 **WARNING: NO DATA ARE BEING COLLECTED**
 
