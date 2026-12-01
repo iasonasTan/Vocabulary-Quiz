@@ -94,10 +94,29 @@ public final class QuizController extends VBox implements Initializable {
         if(Configuration.loadBundle(App.SETTING_AUTOSAVE).getBoolean(App.AUTOSAVE, false) == true) {
             JeLib.console().log("Auto-saving state because auto-save is on");
             save();
+            showMain();
         } else {
-            // TODO: 0ce0b221-1998-471f-af4d-0e75a72ed569: Show warning for save when AUTOSAVE is OFF
+            MessageWindow messageWindow = new MessageWindow(
+                    "Vocabulary Quiz - Confirmation",
+                    context.getRootStage(),
+                    "Did you forgot to save?",
+                    "Autosave is off and you didn't save your progress.\nDo you want to save your progress now?"
+            );
+            messageWindow.addAction("Yes", w -> {
+                w.close();
+                JeLib.console().log("Saving state because user clicked 'Yes' on confirmation dialog.");
+                save();
+                showMain();
+            });
+            messageWindow.addAction("No", w -> {
+                w.close();
+                showMain();
+            });
+            Utils.showThemed(messageWindow);
         }
+    }
 
+    public void showMain() {
         // Broadcast a message saying "Show the main screen"
         Message message = Message.newBuilder()
             .setAction("main")
