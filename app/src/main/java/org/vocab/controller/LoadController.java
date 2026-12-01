@@ -22,7 +22,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Box;
 import javafx.stage.FileChooser;
 import org.vocab.App;
 import org.vocab.util.Utils;
@@ -50,7 +49,7 @@ public class LoadController extends VBox implements Initializable {
     @FXML public Label answersCountLabel;
     @FXML public VBox bottomPart;
     @FXML private Button startQuizButton;
-    @FXML private CheckBox darkThemeCheckbox, reverseOrderCheckbox;
+    @FXML private CheckBox darkThemeCheckbox, reverseOrderCheckbox, autosaveCheckbox;
     @FXML private Label titleLabel;
     @FXML private Slider answersCountSlider;
     @FXML private VBox loadButtons;
@@ -330,6 +329,7 @@ public class LoadController extends VBox implements Initializable {
                 answersCountLabel.setText(String.valueOf(newValue.intValue())));
         answersCountSlider.setValue(PairAndAnswers.sAnswersCountManager.getAnswersCount());
         reverseOrderCheckbox.setSelected(vocabulary.isReverse());
+        autosaveCheckbox.setSelected(Configuration.loadBundle(App.SETTING_AUTOSAVE).getBoolean(App.AUTOSAVE, false));
 
         DevelopersBox devBox = new DevelopersBox(context);
         bottomPart.getChildren().add(devBox);
@@ -400,5 +400,12 @@ public class LoadController extends VBox implements Initializable {
         );
         messageWindow.addActionOk();
         Utils.showThemed(messageWindow);
+    }
+
+    @FXML
+    public void toggleAutosave() {
+        boolean autosaveOn = autosaveCheckbox.isSelected();
+        Bundle bundle = Bundle.builder().put(App.AUTOSAVE, autosaveOn).build();
+        Configuration.storeBundle(App.SETTING_AUTOSAVE, bundle);
     }
 }

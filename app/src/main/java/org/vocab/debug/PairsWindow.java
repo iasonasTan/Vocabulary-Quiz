@@ -2,9 +2,6 @@ package org.vocab.debug;
 
 import com.jjfx.context.Context;
 import com.jjfx.message.Message;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
-import javafx.geometry.Bounds;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;

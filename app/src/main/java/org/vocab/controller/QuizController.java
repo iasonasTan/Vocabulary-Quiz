@@ -11,7 +11,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
-import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -24,7 +23,6 @@ import org.vocab.vocab.AppStateIO;
 import org.vocab.vocab.PairAndAnswers;
 import org.vocab.vocab.Vocabulary;
 
-import javax.swing.event.TreeModelEvent;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -90,6 +88,13 @@ public final class QuizController extends VBox implements Initializable {
 
     @FXML
     public void back() {
+        // Save progress if auto-save is on
+        if(Configuration.loadBundle(App.SETTING_AUTOSAVE).getBoolean(App.AUTOSAVE, false) == true) {
+            JeLib.console().log("Auto-saving state because auto-save is on");
+            save();
+        }
+
+        // Broadcast a message saying "Show the main screen"
         Message message = Message.newBuilder()
             .setAction("main")
             .build();

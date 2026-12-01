@@ -1,11 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.BorderPane?>
-<?import org.vocab.controller.DevelopersBox?>
 
-<?import javafx.scene.shape.Box?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <BorderPane
     xmlns:fx="http://javafx.com/fxml"
     onKeyPressed="#handleKeyPress"
@@ -26,6 +22,12 @@
             <HBox
                 alignment="TOP_RIGHT"
                 spacing="10">
+
+                <CheckBox
+                    styleClass="checkbox"
+                    text="Auto-Save"
+                    fx:id="autosaveCheckbox"
+                    onAction="#toggleAutosave" />
 
                 <CheckBox
                     styleClass="checkbox"
