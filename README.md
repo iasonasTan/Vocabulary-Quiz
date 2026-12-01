@@ -68,12 +68,12 @@ In the app, there are some secret key events, mostly referring to developers.
 
 ## How to build?
 To build the project, execute:
-```bash
+```
 ./gradlew build # Linux
 .\gradlew.bat build # Windows
 ```
 and to run it:
-```bash
+```
 ./gradlew run # Linux
 .\gradlew.bat run # Windows
 ```
@@ -88,7 +88,7 @@ I've made some scripts for Windows and Linux that automatically create a zip fil
 
 To generate this zip, you need a JavaFX instance.
 Just download a JavaFX zip for your OS and then execute:
-```bash
+```
 ./make-release.sh /path/to/jfx/instance/root # Linux
 .\make-release.bat \path\to\jfx\instance\root # Windows
 ```
@@ -104,7 +104,7 @@ The JAR file is tiny but it requires:
 3. JRE/JVM 25 or newer installed, you can download it [here](https://www.oracle.com/java/technologies/javase/jdk25-archive-downloads.html).
 
 And then you'll have to run the application by running a command like the below:
-```bash
+```
 java \
 	--module-path ".:/path/to/jfx-sdk/instance/" \
 	--add-modules JeJFX,JeLib.core,JeLib.io,javafx.base,javafx.graphics,javafx.controls,javafx.fxml \
